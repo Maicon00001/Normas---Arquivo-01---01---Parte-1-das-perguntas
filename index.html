@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Normas da Corregedoria (TJ-SP)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .question-container {
+            transition: all 0.3s ease-in-out;
+        }
+        .option {
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
+        }
+        .option:hover {
+            background-color: #f0f4f8; /* bg-gray-100 */
+        }
+        .option.selected {
+            font-weight: 600;
+        }
+        .option.correct {
+            background-color: #d1fae5; /* bg-green-100 */
+            border-color: #10b981; /* border-green-500 */
+            color: #065f46; /* text-green-800 */
+        }
+        .option.incorrect {
+            background-color: #fee2e2; /* bg-red-100 */
+            border-color: #ef4444; /* border-red-500 */
+            color: #991b1b; /* text-red-800 */
+        }
+        .feedback {
+            display: none;
+            border-left: 4px solid #3b82f6; /* border-blue-500 */
+        }
+        .feedback.visible {
+            display: block;
+        }
+        .options-disabled .option {
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8 max-w-4xl">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-blue-700">Quiz: Normas da Corregedoria - TJ/SP</h1>
+            <p class="text-gray-600 mt-2">Teste seus conhecimentos com as questões de 1 a 50.</p>
+        </header>
+
+        <main id="quiz-container" class="space-y-6">
+            <!-- As questões serão inseridas aqui pelo JavaScript -->
+        </main>
+    </div>
+
+    <script>
+        const quizData = [
+            // Questão 1
+            {
+                question: "1. Dr. Cláudio, Juiz Corregedor Permanente da 2ª Vara Cível da Comarca de Campinas, ao realizar a correição ordinária anual, constatou um erro grave na serventia e, em seguida, uma infração disciplinar cometida pelo servidor Mário. Dr. Cláudio, no desempenho de sua função correcional, editou uma ordem de serviço para reorganizar o fluxo de trabalho e decidiu aplicar imediatamente uma sanção a Mário. Considerando o disposto nas Normas da Corregedoria, assinale a alternativa correta.",
+                options: [
+                    "Dr. Cláudio agiu corretamente ao sancionar Mário de imediato, pois a função correcional permite a sanção de infrações sem formalidades, visando à celeridade e eficiência do serviço público.",
+                    "A ordem de serviço editada pelo Dr. Cláudio é um ato de gestão soberano e não necessita ser comunicada à Corregedoria Geral da Justiça, mas a sanção a Mário só poderia ser aplicada após apuração em esfera criminal.",
+                    "A sanção da infração cometida por Mário depende de prévio e regular procedimento administrativo disciplinar, e a ordem de serviço editada pelo Dr. Cláudio deverá ser encaminhada à Corregedoria Geral da Justiça para revisão hierárquica.",
+                    "Tanto a correção do erro quanto a sanção da infração poderiam ser realizadas de ofício e sem procedimento prévio, mas a ordem de serviço só poderia ser editada pelo Corregedor Geral da Justiça.",
+                    "A função correcional do Dr. Cláudio se limita à orientação e fiscalização, não abrangendo a aplicação de sanções, que é de competência exclusiva do Corregedor Geral da Justiça, após procedimento administrativo disciplinar.",
+                    "A ordem de serviço editada pelo Dr. Cláudio deve ser submetida ao Conselho Superior da Magistratura para aprovação, e a sanção a Mário só pode ocorrer após o trânsito em julgado de eventual apuração civil."
+                ],
+                correctAnswerIndex: 2,
+                feedback: {
+                    letter: "C",
+                    article: "Art. 5º, § 1º e § 2º, das NSCGJ.",
+                    transcription: "§ 1º No desempenho da função correcional, PODERÃO ser editadas ordens de serviço e demais atos administrativos de orientação e disciplina, corrigidos os erros e sancionadas as infrações, APÓS regular procedimento administrativo disciplinar, SEM prejuízo de apurações civis e criminais.\n§ 2º As ordens de serviço e demais atos administrativos editados pelo Juiz Corregedor Permanente serão encaminhados à Corregedoria Geral da Justiça para REVISÃO HIERÁRQUICA.",
+                    page: "4"
+                }
+            },
+            // Questão 2
+            {
+                question: "2. Em 10 de janeiro de 2024, a Corregedoria Geral da Justiça, diante de denúncias de morosidade excessiva, decidiu realizar uma fiscalização excepcional na 1ª Vara da Família da Comarca de Santos, sem qualquer aviso prévio. Em paralelo, o Dr. Fernando, Juiz Corregedor Permanente da 5ª Vara Criminal da mesma comarca, realizou sua fiscalização anual prevista, que ocorreu em 5 de dezembro de 2023. As atas de ambas as fiscalizações foram concluídas no dia de suas respectivas realizações. Qual o prazo final para que as atas da fiscalização da 1ª Vara da Família e da 5ª Vara Criminal sejam encaminhadas à Corregedoria Geral da Justiça, respectivamente?",
+                options: [
+                    "25 de janeiro de 2024 e 3 de fevereiro de 2024.",
+                    "25 de janeiro de 2024 e 19 de janeiro de 2024.",
+                    "9 de março de 2024 e 19 de janeiro de 2024.",
+                    "25 de fevereiro de 2024 e 3 de março de 2024.",
+                    "9 de março de 2024 e 3 de fevereiro de 2024.",
+                    "10 de fevereiro de 2024 e 5 de janeiro de 2024."
+                ],
+                correctAnswerIndex: 0,
+                feedback: {
+                    letter: "A",
+                    article: "Art. 6º, § 4º, I e II, das NSCGJ.",
+                    transcription: "I - CORREIÇÃO ORDINÁRIA - ATÉ 60 DIAS após realizada;\nII - CORREIÇÃO EXTRAORDINÁRIA OU VISITA CORRECIONAL - ATÉ 15 DIAS após realizada.",
+                    page: "7"
+                }
+            },
+            // Questão 3
+            {
+                question: "3. Dr. Ricardo foi designado Juiz Corregedor Permanente da Vara do Júri de Sorocaba. Para se familiarizar com a unidade, ele pretende realizar uma fiscalização direcionada para verificar a regularidade do funcionamento e sanear pequenas irregularidades apontadas na última correição. Ele planeja realizar essa fiscalização em 15 de março, sem prévio anúncio. A ata desta fiscalização será encaminhada à Corregedoria Geral da Justiça. Qual o nome da fiscalização que Dr. Ricardo realizará e qual o prazo máximo para o encaminhamento da respectiva ata?",
+                options: [
+                    "Correição Extraordinária; até 60 dias após sua realização.",
+                    "Visita Correcional; até 15 dias após sua realização.",
+                    "Correição Ordinária; até 15 dias após sua realização.",
+                    "Visita Correcional; até 60 dias após sua realização.",
+                    "Inspeção de Regularidade; até 30 dias após sua realização.",
+                    "Correição Extraordinária; até 15 dias após sua realização."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 6º, § 3º e § 4º, II, das NSCGJ.",
+                    transcription: "§ 3º A VISITA CORRECIONAL consiste na fiscalização DIRECIONADA à verificação da regularidade de funcionamento da unidade, do saneamento de irregularidades constatadas em correições ou ao exame de algum aspecto da regularidade ou da continuidade dos serviços e atos praticados.\n§ 4º As ATAS das correições e visitas serão encaminhadas à Corregedoria Geral da Justiça nos prazos que seguem: [...] II - CORREIÇÃO EXTRAORDINÁRIA OU VISITA CORRECIONAL - ATÉ 15 DIAS após realizada.",
+                    page: "7"
+                }
+            },
+            // Questão 4
+            {
+                question: "4. A Corregedoria Geral da Justiça pretende implementar um novo método de fiscalização que permita o controle contínuo das atividades dos ofícios judiciais de forma remota, utilizando o acesso aos sistemas informatizados para coleta de dados, sem a necessidade da presença física de um juiz corregedor na unidade. De acordo com as Normas da Corregedoria, como se denomina essa modalidade de fiscalização e qual o caráter de sua implementação e do controle que ela visa?",
+                options: [
+                    "A modalidade é a Correição Remota, com implementação imediata e controle permanente.",
+                    "A modalidade é a Correição Virtual, com implementação gradativa e controle permanente.",
+                    "A modalidade é a Fiscalização Eletrônica, com implementação permanente e controle gradativo.",
+                    "A modalidade é a Correição Virtual, com implementação gradativa e controle temporário.",
+                    "A modalidade é a Auditoria de Sistemas, com implementação imediata e controle excepcional.",
+                    "A modalidade é a Correição Virtual, com implementação permanente e controle gradativo."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 6º, § 5º, das NSCGJ.",
+                    transcription: "§ 5º A Corregedoria Geral da Justiça implementará, GRADATIVAMENTE, a CORREIÇÃO VIRTUAL, com vistas ao controle permanente das atividades subordinadas à sua disciplina.",
+                    page: "8"
+                }
+            },
+            // Questão 5
+            {
+                question: "5. Dr. Amanda, Juíza de Direito, assumiu a corregedoria permanente da 3ª Vara Cível da Comarca de Jundiaí em caráter definitivo no dia 15 de novembro de 2024. Sabendo de suas obrigações, ela se prepara para as atividades correcionais de final de ano. Considerando o mês em que assumiu suas funções, qual procedimento correcional é impactado e de que forma, segundo as Normas da Corregedoria?",
+                options: [
+                    "Ela deverá realizar a visita correcional em até 30 dias e, posteriormente, a correição ordinária em dezembro, pois são atos independentes.",
+                    "A correição geral ordinária, a ser realizada preferencialmente em dezembro, prescindirá da visita correcional que deveria ocorrer em até 30 dias.",
+                    "A visita correcional deverá ser realizada normally em até 30 dias, e a correição ordinária anual fica dispensada naquele ano judiciário.",
+                    "Ela deverá realizar uma correição extraordinária em substituição à visita correcional, e a correição ordinária será adiada para janeiro do ano seguinte.",
+                    "A visita correcional e a correição ordinária são fundidas em um único ato, que deve ser comunicado à OAB com 30 dias de antecedência.",
+                    "Ela fica dispensada de ambos os atos, devendo apenas realizar as inspeções mensais nos estabelecimentos penais vinculados à sua vara."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 9º, § 2º, das NSCGJ.",
+                    transcription: "§ 2º SE o juiz assumir a corregedoria permanente em caráter DEFINITIVO a partir do mês de NOVEMBRO, a correição geral ordinária PRESCINDIRÁ da VISITA CORRECIONAL.",
+                    page: "11"
+                }
+            },
+             // Questão 6
+             {
+                question: "6. Dr. Gustavo, Juiz Corregedor Permanente, está se preparando para a correição ordinária anual em sua unidade, agendada para 10 de dezembro. Ele precisa garantir que todos os procedimentos formais de anúncio sejam cumpridos. Conforme as Normas da Corregedoria, quais são as providências obrigatórias que Dr. Gustavo deve tomar para anunciar a correição ordinária?",
+                options: [
+                    "Publicar edital no Diário da Justiça Eletrônico com, no mínimo, 15 dias de antecedência e comunicar a respectiva subseção da Ordem dos Advogados do Brasil.",
+                    "Afixar edital no átrio do fórum com, no mínimo, 15 dias de antecedência e publicar no Diário da Justiça Eletrônico, sendo a comunicação à OAB facultativa.",
+                    "Comunicar a Ordem dos Advogados do Brasil com 30 dias de antecedência e afixar edital no átrio do fórum, sem necessidade de publicação no DJE.",
+                    "Afixar edital no átrio do fórum e publicá-lo no Diário da Justiça Eletrônico, com pelo menos 15 dias de antecedência, e comunicar a respectiva subseção da Ordem dos Advogados do Brasil.",
+                    "Publicar edital no Diário da Justiça Eletrônico com 10 dias de antecedência e comunicar a seccional da Ordem dos Advogados do Brasil, sendo dispensada a afixação no fórum.",
+                    "Apenas afixar edital no átrio do fórum com 15 dias de antecedência, pois a publicidade da correição ordinária é restrita ao âmbito da comarca."
+                ],
+                correctAnswerIndex: 3,
+                feedback: {
+                    letter: "D",
+                    article: "Art. 8º, § 1º, das NSCGJ.",
+                    transcription: "§ 1º A CORREIÇÃO ORDINÁRIA será anunciada por EDITAL, afixado no átrio do fórum e publicado no Diário da Justiça Eletrônico, com PELO MENOS 15 DIAS de antecedência, bem como comunicada à Ordem dos Advogados do Brasil da respectiva subseção.",
+                    page: "10"
+                }
+            },
+            // Questão 7
+            {
+                question: "7. Durante uma visita correcional, o Juiz Corregedor Permanente, Dr. Vítor, notou que diversos livros e classificadores obrigatórios não estavam em ordem. Ele determinou a imediata regularização e requisitou todos os livros para visto. De acordo com as Normas, a submissão de livros e classificadores obrigatórios para visto do Juiz Corregedor Permanente é exigida em quais ocasiões?",
+                options: [
+                    "Apenas por ocasião das correições ordinárias, sendo facultativa nas correições extraordinárias e vedada nas visitas correcionais.",
+                    "Por ocasião das correições ordinárias ou extraordinárias e sempre que forem por este requisitados.",
+                    "Exclusivamente por ocasião das correições ordinárias anuais, não podendo ser requisitados em outras oportunidades.",
+                    "Apenas quando houver correição extraordinária determinada pelo Corregedor Geral da Justiça.",
+                    "Por ocasião das visitas correcionais e sempre que o escrivão judicial julgar necessário, comunicando o juiz posteriormente.",
+                    "Apenas para os registros controlados exclusivamente pela via eletrônica, cujos relatórios de pendências serão vistados mensalmente."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 12, caput, das NSCGJ.",
+                    transcription: "Art. 12. OS LIVROS E CLASSIFICADORES OBRIGATÓRIOS previstos nestas Normas de Serviço serão submetidos ao Juiz Corregedor Permanente para VISTO por ocasião das correições ordinárias ou extraordinárias e sempre que forem por este requisitados.",
+                    page: "13"
+                }
+            },
+            // Questão 8
+            {
+                question: "8. Dr. Marcelo é o Juiz Corregedor Permanente responsável pela fiscalização de um estabelecimento prisional. Em março, ele precisará se afastar de suas funções por um período de 25 dias para um curso de aperfeiçoamento. O juiz substituto, Dr. Heitor, assumirá a vara durante sua ausência. Considerando as regras sobre visitas mensais a estabelecimentos prisionais, quem deverá realizar a visita referente ao mês de março?",
+                options: [
+                    "Dr. Heitor, pois ele está respondendo pela vara e a visita é uma atribuição indelegável do juiz em exercício.",
+                    "A visita será suspensa naquele mês, pois o afastamento do Dr. Marcelo é inferior a 30 dias e a atribuição não pode ser transferida.",
+                    "Dr. Marcelo deverá realizá-la pessoalmente, antes ou depois de seu afastamento, pois a atribuição é vedada ao juiz que responde pela vara por período inferior a 30 dias.",
+                    "O Corregedor Geral da Justiça deverá designar um terceiro juiz especificamente para a visita, independentemente do prazo de afastamento do Dr. Marcelo.",
+                    "A visita será realizada pela autoridade administrativa da unidade prisional, que encaminhará um relatório ao Dr. Marcelo em seu retorno.",
+                    "Dr. Marcelo deverá solicitar autorização ao Conselho Superior da Magistratura para que Dr. Heitor possa realizar a visita em seu lugar."
+                ],
+                correctAnswerIndex: 2,
+                feedback: {
+                    letter: "C",
+                    article: "Art. 13, § 3º, das NSCGJ.",
+                    transcription: "§ 3º RESSALVADO o afastamento deferido por prazo IGUAL ou SUPERIOR a 30 DIAS, OU motivo relevante devidamente comunicado à Corregedoria Geral da Justiça, o Juiz Corregedor Permanente realizará, PESSOALMENTE, as visitas mensais, VEDADA a atribuição dessa atividade ao juiz que estiver respondendo pela vara por período INFERIOR.",
+                    page: "16"
+                }
+            },
+            // Questão 9
+            {
+                question: "9. O servidor público Jonas, lotado na 1ª Vara da Fazenda Pública, cometeu uma falta disciplinar que, por sua natureza, pode levar à pena de suspensão. Já a servidora Kátia, da 2ª Vara Cível, praticou um ato que pode ensejar sua demissão. A autoria de ambos os fatos está devidamente definida. De acordo com as Normas da Corregedoria, quais procedimentos disciplinares devem ser instaurados para apurar as condutas de Jonas e Kátia, respectivamente?",
+                options: [
+                    "Apuração Preliminar para Jonas e Sindicância para Kátia.",
+                    "Processo Administrativo para ambos os servidores.",
+                    "Sindicância para Jonas e Processo Administrativo para Kátia.",
+                    "Apuração Preliminar para ambos, que poderá ser convertida posteriormente.",
+                    "Sindicância para ambos os servidores.",
+                    "Processo Administrativo para Jonas e Sindicância para Kátia."
+                ],
+                correctAnswerIndex: 2,
+                feedback: {
+                    letter: "C",
+                    article: "Art. 15, II e III, das NSCGJ.",
+                    transcription: "II - SINDICÂNCIA: quando a falta disciplinar, por sua natureza, possa determinar as penas de repreensão, suspensão ou multa.\nIII - PROCESSO ADMINISTRATIVO: quando a falta disciplinar, por sua natureza, possa determinar as penas de demissão ou dispensa, demissão ou dispensa a bem do serviço público e cassação de aposentadoria.",
+                    page: "18"
+                }
+            },
+            // Questão 10
+            {
+                question: "10. Dr.ª Beatriz, Juíza Corregedora Permanente, instaurou, por meio de portaria, um procedimento disciplinar contra o servidor Carlos. Após a instauração, ela precisa comunicar o distribuidor para o devido cadastro no sistema. Conforme as Normas, o ofício de comunicação ao distribuidor deve ser encaminhado por e-mail institucional, em formato PDF, e conter quais informações específicas?",
+                options: [
+                    "Nome completo, matrícula, cargo e posto de trabalho de Carlos, além da descrição dos fatos.",
+                    "Dados de qualificação de Carlos (nome completo, CPF, endereço com CEP) e a classe processual de acordo com o procedimento instaurado.",
+                    "Apenas o nome completo e a matrícula de Carlos, juntamente com a portaria de instauração anexada.",
+                    "A descrição detalhada dos fatos, o nome completo de Carlos, seu CPF e a senha de acesso aos autos digitais.",
+                    "O nome completo e o CPF de Carlos, a classe processual e o nome do reclamante, se houver.",
+                    "A portaria de instauração na íntegra, sendo desnecessário repetir os dados de qualificação do servidor no corpo do e-mail."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 15, § 2º, das NSCGJ.",
+                    transcription: "§ 2º Instaurado o procedimento, o Juiz Corregedor Permanente determinará o encaminhamento do ofício de comunicação AO DISTRIBUIDOR, por E-MAIL INSTITUCIONAL e no formato PDF, com as seguintes informações: dados de qualificação do servidor (nome completo, número de inscrição no CPF, endereço residencial ou domiciliar - inclusive CEP); e classe processual de acordo com o procedimento instaurado.",
+                    page: "20"
+                }
+            },
+            // Questão 11
+            {
+                question: "11. Uma reclamação contra um servidor foi apresentada fisicamente no fórum. Após a instauração e distribuição do respectivo procedimento disciplinar, a unidade de tramitação digitalizou e juntou as peças ao processo eletrônico. O reclamante, Sr. Alberto, foi notificado para retirar os documentos originais. Qual o prazo que o Sr. Alberto tem para retirar os documentos e o que acontece se ele não o fizer?",
+                options: [
+                    "30 dias, sob pena de serem arquivados em classificador próprio.",
+                    "15 dias, sob pena de serem juntados permanentemente aos autos digitais.",
+                    "60 dias, sob pena de serem encaminhados ao arquivo geral.",
+                    "45 dias, sob pena de inutilização.",
+                    "90 dias, sob pena de serem devolvidos ao reclamante via correio.",
+                    "O prazo é indeterminado, e os documentos ficam sob a guarda do escrivão até o final do processo."
+                ],
+                correctAnswerIndex: 3,
+                feedback: {
+                    letter: "D",
+                    article: "Art. 15, § 4º, das NSCGJ.",
+                    transcription: "§ 4º Nos procedimentos disciplinares decorrentes de reclamação apresentada FISICAMENTE, [...] concedendo-se o prazo de 45 DIAS para sua retirada pelo reclamante, sob pena de inutilização, VEDADO o peticionamento eletrônico inicial.",
+                    page: "22"
+                }
+            },
+            // Questão 12
+            {
+                question: "12. Durante o andamento de uma sindicância instaurada pelo Juiz Corregedor Permanente Dr. Fábio, o Corregedor Geral da Justiça, por motivo de interesse público, decide assumir a condução do feito. De acordo com as Normas da Corregedoria, qual é a prerrogativa do Corregedor Geral da Justiça neste caso e quem ele pode designar para conduzir os atos pertinentes?",
+                options: [
+                    "Ele pode avocar o procedimento em qualquer fase e designar um Juiz Corregedor Permanente de outra unidade para os atos.",
+                    "Ele pode apenas solicitar informações sobre o andamento, mas não pode interferir na condução pelo Juiz Corregedor Permanente.",
+                    "Ele pode avocar o procedimento em qualquer fase, designar um Juiz Corregedor Processante para todos os atos pertinentes e atribuir serviços auxiliares a uma unidade diversa.",
+                    "Ele pode instaurar um novo procedimento originariamente, mas não pode avocar um já em curso, devendo aguardar a decisão final para reexame.",
+                    "Ele pode anular o procedimento e determinar que o Juiz Corregedor Permanente o refaça, indicando as diligências necessárias.",
+                    "Ele pode avocar o procedimento apenas na fase inicial e deve ele mesmo conduzir todos os atos, sendo vedada a designação de outro juiz."
+                ],
+                correctAnswerIndex: 2,
+                feedback: {
+                    letter: "C",
+                    article: "Art. 15, § 5º, das NSCGJ.",
+                    transcription: "§ 5º O Corregedor Geral da Justiça PODERÁ avocar procedimento disciplinar em QUALQUER FASE, ou instaurá-lo originariamente, a pedido ou de ofício, designar Juiz Corregedor Processante para todos os atos pertinentes e atribuir serviços auxiliares a unidade diversa daquela a que estiver vinculado o servidor.",
+                    page: "22"
+                }
+            },
+            // Questão 13
+            {
+                question: "13. Em um processo administrativo disciplinar, os prazos processuais são contados de forma específica. Considere que um prazo de 10 dias para a defesa de um servidor começou a fluir em 15 de dezembro de 2023. Como esse prazo será contado e quando ele se encerrará?",
+                options: [
+                    "Em dias úteis, suspendendo-se de 20 de dezembro a 20 de janeiro, encerrando-se no final de janeiro.",
+                    "Em dias corridos, sem qualquer suspensão, encerrando-se em 25 de dezembro de 2023.",
+                    "Em dias úteis, sem suspensão, encerrando-se próximo ao final de dezembro.",
+                    "Em dias corridos, mas com a suspensão no período de 20 de dezembro a 20 de janeiro, voltando a correr a partir de 21 de janeiro.",
+                    "Em dias corridos, com suspensão apenas entre 24 de dezembro e 1 de janeiro, por serem feriados.",
+                    "O prazo é contado em dobro por se tratar de processo disciplinar, e em dias úteis, com suspensão no recesso forense."
+                ],
+                correctAnswerIndex: 3,
+                feedback: {
+                    letter: "D",
+                    article: "Art. 15, § 6º, das NSCGJ.",
+                    transcription: "§ 6º Os prazos relativos a PROCEDIMENTOS DISCIPLINARES serão contados em dias CORRIDOS e ficarão SUSPENSOS no período de 20 de dezembro a 20 de janeiro.",
+                    page: "23"
+                }
+            },
+            // Questão 14
+            {
+                question: "14. Dr.ª Helena, Juíza Corregedora Permanente, proferiu a decisão final em uma sindicância, aplicando uma pena de suspensão ao servidor Roberto. A decisão afetará a folha funcional do servidor. Quais comunicações obrigatórias a Dr.ª Helena deve fazer e a quais órgãos, de acordo com as Normas da Corregedoria?",
+                options: [
+                    "Comunicar apenas a decisão final à Corregedoria Geral da Justiça, por meio de mensagem eletrônica, para processamento pela DICOGE.",
+                    "Comunicar a decisão final à Corregedoria Geral da Justiça (para processamento pela DICOGE) e também informar a Secretaria competente da área de recursos humanos, pois a decisão afeta a folha funcional do servidor.",
+                    "Informar apenas a Secretaria de Gestão de Pessoas (SGP), que por sua vez comunicará a Corregedoria Geral da Justiça.",
+                    "Comunicar a decisão ao Conselho Superior da Magistratura e à Secretaria de Recursos Humanos, sendo a comunicação à CGJ facultativa.",
+                    "Enviar os autos originais à Corregedoria Geral da Justiça para homologação da pena, e somente após, comunicar a Secretaria de Recursos Humanos.",
+                    "Comunicar a decisão final à DICOGE e ao servidor, que será o responsável por informar a Secretaria de Recursos Humanos sobre a punição."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 16, caput e parágrafo único, das NSCGJ.",
+                    transcription: "Art. 16. Os Juízes Corregedores Permanentes comunicarão à Corregedoria Geral da Justiça a instauração, a decisão final e as medidas cautelares [...] para processamento pela Diretoria da Corregedoria - DICOGE [...]. Parágrafo único. Qualquer decisão em apuração preliminar, sindicância ou processo administrativo que AFETE a folha funcional do servidor, como afastamentos e punições aplicadas ou cumpridas, será informada à Secretaria competente da área de recursos humanos [...].",
+                    page: "23"
+                }
+            },
+            // Questão 15
+            {
+                question: "15. O servidor Tiago respondia a um processo administrativo digital na 1ª Vara Cível da Comarca de Osasco. Durante o curso do procedimento, ele foi removido para a Diretoria de Administração da Região Administrativa Judiciária (DARAJ) de Sorocaba. Como o procedimento disciplinar em curso deverá ser encaminhado para a nova unidade de trabalho de Tiago?",
+                options: [
+                    "O procedimento será redistribuído eletronicamente ao novo Juiz Corregedor, preservando-se o número do processo e a tramitação digital.",
+                    "O procedimento será arquivado na unidade de origem e um novo deverá ser instaurado na DARAJ de Sorocaba.",
+                    "A unidade de tramitação de Osasco deverá materializar, imprimir e encaminhar os autos físicos, mediante carga ao distribuidor, que utilizará a funcionalidade de movimentação unitária.",
+                    "O procedimento permanecerá na 1ª Vara Cível de Osasco, que continuará com a competência para julgar o feito até o final.",
+                    "O Corregedor Geral da Justiça avocará o procedimento e o designará a um Juiz Corregedor Processante, dada a alteração de competência.",
+                    "A unidade de Osasco encaminhará o processo digitalmente via e-mail institucional para o Diretor da DARAJ, que assumirá a condução."
+                ],
+                correctAnswerIndex: 2,
+                feedback: {
+                    letter: "C",
+                    article: "Art. 16-A, II, das NSCGJ.",
+                    transcription: "II - Se o novo posto de trabalho corresponder a uma das Unidades de que trata o artigo 1º, incisos III, IV e V do Provimento CSM nº 2.460/2017 [...], a Unidade de tramitação deverá materializar, imprimir e encaminhar os procedimentos disciplinares, mediante carga ao distribuidor, que providenciará o envio à Unidade de destino utilizando-se da funcionalidade de movimentação unitária [...].",
+                    page: "27-28"
+                }
+            },
+            // Questão 16
+            {
+                question: "16. Ao final de um processo administrativo, o Juiz Corregedor Permanente propôs a demissão do servidor Lucas. Em outro caso, uma sindicância, o juiz aplicou a pena de suspensão por 30 dias à servidora Mariana, que interpôs recurso eletronicamente. A decisão foi mantida. Como os autos desses dois processos (o de Lucas e o de Mariana) serão encaminhados à Corregedoria Geral da Justiça?",
+                options: [
+                    "Ambos serão remetidos à CGJ por funcionalidade de redistribuição, mas o de Lucas só se houver recurso.",
+                    "O de Mariana será remetido à CGJ por redistribuição por causa do recurso, e o de Lucas será sempre redistribuído à CGJ para apreciação, independentemente de recurso.",
+                    "Apenas o processo de Lucas será remetido à CGJ, pois a pena de suspensão de Mariana não exige reexame necessário.",
+                    "Nenhum dos processos será remetido à CGJ, pois a decisão do Juiz Corregedor Permanente é final em ambos os casos.",
+                    "O processo de Mariana será arquivado na origem, e o de Lucas será encaminhado ao Presidente do Tribunal de Justiça, sem passar pela CGJ.",
+                    "Ambos os processos serão remetidos à CGJ apenas se o Corregedor Geral avocar de ofício, independentemente de recurso ou da natureza da pena."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 17, caput e parágrafo único, das NSCGJ.",
+                    transcription: "Art. 17. Eventuais recursos serão interpostos ELETRONICAMENTE e, após mantida a decisão, [...] remetidos à Corregedoria Geral da Justiça, EXCEPCIONALMENTE por funcionalidade de REDISTRIBUIÇÃO. Parágrafo único. Nos casos de proposta de demissão [...], os autos serão sempre redistribuídos à Corregedoria Geral para apreciação, INDEPENDENTEMENTE da não interposição de recurso.",
+                    page: "29"
+                }
+            },
+            // Questão 17
+            {
+                question: "17. O Corregedor Geral da Justiça, ao analisar os procedimentos disciplinares do estado, tomou conhecimento de uma decisão de arquivamento em uma apuração preliminar que, a seu ver, foi equivocada. A infração em tese cometida pelo servidor ainda não prescreveu. Qual a prerrogativa do Corregedor Geral da Justiça diante dessa situação, conforme o Art. 18 das Normas?",
+                options: [
+                    "Ele não pode fazer nada, pois a decisão de arquivamento do Juiz Corregedor Permanente é soberana e faz coisa julgada administrativa.",
+                    "Ele pode aplicar originariamente uma sanção ao servidor, desde que o faça no prazo de 30 dias da decisão de arquivamento.",
+                    "Ele pode reexaminar, de ofício ou mediante provocação, a decisão de arquivamento, enquanto não prescrita a infração.",
+                    "Ele deve instaurar um novo processo administrativo sobre os mesmos fatos, ignorando a decisão de arquivamento anterior.",
+                    "Ele pode apenas recomendar ao Juiz Corregedor Permanente que reconsidere sua decisão, mas não pode alterá-la diretamente.",
+                    "Ele pode reexaminar apenas decisões absolutórias, mas não as de arquivamento, que são consideradas atos de mera gestão."
+                ],
+                correctAnswerIndex: 2,
+                feedback: {
+                    letter: "C",
+                    article: "Art. 18 das NSCGJ.",
+                    transcription: "Art. 18. [...] o Corregedor Geral da Justiça PODERÁ [...] enquanto NÃO prescrita a infração, REEXAMINAR, de ofício ou mediante provocação, decisões absolutórias ou de arquivamento.",
+                    page: "30"
+                }
+            },
+            // Questão 18
+            {
+                question: "18. Dra. Sofia, Juíza Corregedora Permanente, instaurou uma apuração preliminar, pois uma infração não estava suficientemente caracterizada. Ao final da apuração, ela concluiu pela existência de indícios de falta disciplinar punível com repreensão. Qual o próximo passo que Dra. Sofia deve tomar, e como o procedimento disciplinar deve ser instaurado?",
+                options: [
+                    "Ela deve arquivar a apuração preliminar e instaurar um processo administrativo por meio de portaria.",
+                    "Ela deve opinar pela instauração de uma sindicância, que será formalizada por meio de portaria, dispensado o registro em livro.",
+                    "Ela deve aplicar diretamente a pena de repreensão, pois a apuração preliminar já confere essa prerrogativa.",
+                    "Ela deve submeter sua decisão à Corregedoria Geral da Justiça, que decidirá qual procedimento instaurar.",
+                    "Ela deve instaurar uma sindicância por meio de resolução, que deverá ser registrada em livro próprio.",
+                    "Ela deve arquivar a apuração e comunicar os fatos ao Ministério Público para as providências cabíveis, encerrando a esfera administrativa."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 15, I e II, e § 1º, das NSCGJ.",
+                    transcription: "I - APURAÇÃO PRELIMINAR: [...] Ao final, poderá ser arquivada ou ensejar a instauração de Sindicância ou Processo Administrativo. II - SINDICÂNCIA: quando a falta disciplinar, por sua natureza, possa determinar as penas de repreensão, suspensão ou multa. § 1º Os procedimentos disciplinares [...] serão instaurados por PORTARIA, DISPENSADO o REGISTRO EM LIVRO [...].",
+                    page: "18-19"
+                }
+            },
+            // Questão 19
+            {
+                question: "19. O Juiz Corregedor Permanente, Dr. Otávio, precisa realizar a visita mensal a um estabelecimento prisional sob sua responsabilidade. A inspeção será registrada em termo sucinto. Onde este termo deve ser lançado e qual outra providência é necessária em relação ao registro da inspeção e à comunicação à unidade prisional?",
+                options: [
+                    "O termo será lançado no Livro de Atas de Audiência, e uma cópia será enviada à Corregedoria Geral da Justiça.",
+                    "O termo será lançado no Livro de Visitas e Correições, e a inspeção também será cadastrada eletronicamente perante o Conselho Nacional de Justiça, sendo uma cópia do termo encaminhada à unidade prisional para arquivamento em classificador próprio.",
+                    "O termo será lançado em livro próprio da unidade prisional, e uma cópia será arquivada no ofício de justiça, sem necessidade de cadastro no CNJ.",
+                    "O termo será lançado no Livro de Visitas e Correições, e a inspeção também será cadastrada eletronicamente perante o Conselho Nacional de Justiça, sendo uma cópia do termo encaminhada à autoridade administrativa da unidade prisional para arquivamento em livro de folhas soltas.",
+                    "O registro será feito exclusivamente por meio de cadastro eletrônico perante o CNJ, dispensando-se o lançamento em qualquer livro físico.",
+                    "O termo será lançado no Livro Protocolo de Autos e Papéis em Geral, e uma cópia será enviada ao Secretário de Administração Penitenciária."
+                ],
+                correctAnswerIndex: 3,
+                feedback: {
+                    letter: "D",
+                    article: "Art. 13, § 2º, das NSCGJ.",
+                    transcription: "§ 2º A inspeção MENSAL será registrada em termo SUCINTO no LIVRO DE VISITAS E CORREIÇÕES, podendo conter unicamente o registro da presença, sem prejuízo do cadastro eletrônico da inspeção perante o Conselho Nacional de Justiça e, após sua lavratura, cópia será encaminhada à autoridade administrativa da unidade prisional, para arquivamento em LIVRO DE FOLHAS SOLTAS.",
+                    page: "15"
+                }
+            },
+            // Questão 20
+            {
+                question: "20. O Corregedor Geral da Justiça, por motivo de conveniência da administração, pretende alterar a designação do Juiz Corregedor Permanente de uma determinada vara. Quais são os requisitos formais que devem ser observados para que essa alteração seja válida, de acordo com as Normas da Corregedoria?",
+                options: [
+                    "A decisão é discricionária do Corregedor Geral da Justiça e não exige qualquer aprovação ou requisito adicional.",
+                    "A alteração depende de aprovação do Conselho Superior da Magistratura e deve ser fundada em motivo de interesse público ou conveniência da administração.",
+                    "A alteração requer apenas a concordância do juiz que será substituído e do que será designado.",
+                    "A alteração deve ser aprovada pela Ordem dos Advogados do Brasil, seccional local, e baseada em interesse público.",
+                    "A alteração depende de autorização do Presidente do Tribunal de Justiça e deve ser publicada no Diário da Justiça Eletrônico com 30 dias de antecedência.",
+                    "A alteração só pode ocorrer no início do ano judiciário e depende de votação unânime do Órgão Especial do Tribunal de Justiça."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 7º, § 1º, das NSCGJ.",
+                    transcription: "§ 1º O Corregedor Geral da Justiça, COM APROVAÇÃO do Conselho Superior da Magistratura, poderá, por motivo de interesse público ou conveniência da administração, alterar a designação do Corregedor Permanente.",
+                    page: "9"
+                }
+            },
+            // Questão 21
+            {
+                question: "21. A servidora Joana, ao ser questionada em uma sindicância, apresentou uma consulta ao seu chefe de seção sobre a correta interpretação de um artigo das Normas de Serviço. O chefe, com dúvida fundada e justificada, encaminhou a questão ao Juiz Corregedor Permanente, Dr. Marcos, que apreciou a consulta e proferiu sua decisão. Qual o procedimento correto a ser seguido por Dr. Marcos em relação à sua decisão?",
+                options: [
+                    "A decisão de Dr. Marcos é final e deve ser apenas comunicada à servidora, não necessitando de qualquer outra providência.",
+                    "Dr. Marcos deve, obrigatoriamente, submeter sua decisão à Corregedoria Geral da Justiça para revisão hierárquica, por se tratar de interpretação de norma.",
+                    "Dr. Marcos deve submeter sua decisão sobre a consulta à Corregedoria Geral da Justiça, pois houve dúvida fundada e devidamente justificada.",
+                    "A decisão deve ser submetida ao Conselho Superior da Magistratura, pois envolve interpretação de normas aplicáveis a todos os servidores.",
+                    "Dr. Marcos deve aguardar requerimento da servidora interessada para, só então, submeter a decisão à CGJ.",
+                    "A consulta deve ser respondida diretamente pela Corregedoria Geral da Justiça, não sendo atribuição do Juiz Corregedor Permanente apreciá-la."
+                ],
+                correctAnswerIndex: 2,
+                feedback: {
+                    letter: "C",
+                    article: "Art. 5º, § 3º, das NSCGJ.",
+                    transcription: "§ 3º CONSULTAS SOBRE APLICAÇÃO OU INTERPRETAÇÃO destas Normas de Serviço serão apreciadas pelo Juiz Corregedor Permanente que, a requerimento do interessado OU de ofício SE houver dúvida fundada devidamente justificada, submeterá suas decisões à Corregedoria Geral da Justiça.",
+                    page: "5"
+                }
+            },
+            // Questão 22
+            {
+                question: "22. Durante uma diligência correcional, o Juiz Corregedor Permanente, Dr. André, percebe que o Escrivão Judicial está sobrecarregado. Para auxiliar nos trabalhos, Dr. André decide nomear um dos escreventes mais experientes da unidade para atuar temporariamente com as atribuições de escrivão na correição. Essa nomeação é permitida pelas Normas da Corregedoria?",
+                options: [
+                    "Não, pois o Escrivão Judicial é o único servidor que pode auxiliar o juiz, sendo vedada a nomeação de qualquer substituto ou auxiliar para essa função.",
+                    "Sim, é facultada a nomeação de escrivão 'ad hoc' entre os demais servidores da unidade para auxiliar nas diligências correcionais.",
+                    "Não, a nomeação de um escrivão 'ad hoc' só é permitida em caso de vacância do cargo de Escrivão Judicial, e não para simples auxílio.",
+                    "Sim, mas a nomeação depende de prévia autorização da Corregedoria Geral da Justiça e deve ser publicada em portaria.",
+                    "Não, pois a função de escrivão em correição é exclusiva do chefe da serventia, podendo ele, no máximo, delegar tarefas administrativas aos escreventes.",
+                    "Sim, desde que o servidor nomeado 'ad hoc' seja de outra unidade judicial, para garantir a imparcialidade dos trabalhos correcionais."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 10 das NSCGJ.",
+                    transcription: "Art. 10. O ESCRIVÃO auxiliará o Juiz Corregedor Permanente nas diligências correcionais, FACULTADA a nomeação de escrivão 'AD HOC' entre os demais servidores da unidade.",
+                    page: "13"
+                }
+            },
+            // Questão 23
+            {
+                question: "23. A correição ordinária anual nos distritos policiais de uma grande comarca sempre foi um procedimento complexo e demorado. O novo Juiz Corregedor Permanente, Dr. Paulo, ao planejar suas atividades, questiona a necessidade de realizar tal correição. De acordo com as Normas da Corregedoria, qual é a regra aplicável à correição ordinária anual nos distritos policiais?",
+                options: [
+                    "É obrigatória e deve ser realizada preferencialmente no mês de janeiro, em conjunto com a autoridade policial.",
+                    "É facultativa, a critério do Juiz Corregedor Permanente, que pode substituí-la por uma visita correcional.",
+                    "É dispensada, prevalecendo, contudo, as inspeções mensais nos estabelecimentos penais, nos termos da resolução pertinente do CNJ.",
+                    "É obrigatória, mas o prazo para envio da ata à Corregedoria Geral da Justiça é estendido para 90 dias.",
+                    "Foi substituída pela correição virtual, que deve ser realizada semestralmente em todos os distritos policiais.",
+                    "É obrigatória e deve ser anunciada por edital publicado no Diário Oficial do Estado, com 30 dias de antecedência."
+                ],
+                correctAnswerIndex: 2,
+                feedback: {
+                    letter: "C",
+                    article: "Art. 8º, § 3º, das NSCGJ.",
+                    transcription: "§ 3º É DISPENSADA a CORREIÇÃO ORDINÁRIA ANUAL estabelecida no caput para os DISTRITOS POLICIAIS. Prevalecem, contudo, as inspeções mensais nos estabelecimentos penais, nos termos da Resolução CNJ 47/2007 [...].",
+                    page: "10"
+                }
+            },
+            // Questão 24
+            {
+                question: "24. O Corregedor Geral da Justiça, ao reexaminar uma decisão absolutória em um processo administrativo, verificou que a infração, embora grave, estava prestes a prescrever. Ele decidiu, então, aplicar originariamente a sanção cabível ao servidor. A decisão do Juiz Corregedor Permanente no caso havia sido pela absolvição por falta de provas. A atuação do Corregedor Geral está amparada pelas Normas?",
+                options: [
+                    "Não, o Corregedor Geral não pode aplicar sanções originariamente, apenas reexaminar decisões e determinar a reabertura do processo na primeira instância.",
+                    "Sim, o Corregedor Geral pode aplicar originariamente as sanções cabíveis e reexaminar decisões absolutórias, desde que a infração não esteja prescrita.",
+                    "Não, o Corregedor Geral só pode reexaminar decisões de arquivamento, mas não as absolutórias, que fazem coisa julgada administrativa.",
+                    "Sim, mas para aplicar a sanção, ele precisaria da aprovação do Conselho Superior da Magistratura, por estar reformando uma decisão de um Juiz Corregedor Permanente.",
+                    "Não, pois o reexame de decisões absolutórias só pode ocorrer mediante provocação do interessado, e não de ofício.",
+                    "Sim, o Corregedor Geral pode aplicar a sanção, mesmo que a infração já esteja prescrita, em razão do poder hierárquico e do princípio da autotutela."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 18 das NSCGJ.",
+                    transcription: "Art. 18. Sem prejuízo da atribuição ao Juiz Corregedor Permanente, o Corregedor Geral da Justiça PODERÁ aplicar, originariamente, as sanções cabíveis e, enquanto NÃO prescrita a infração, REEXAMINAR, de ofício ou mediante provocação, decisões absolutórias ou de arquivamento.",
+                    page: "30"
+                }
+            },
+            // Questão 25
+            {
+                question: "25. Durante os serviços de uma correição extraordinária, o Juiz Assessor da Corregedoria Geral, responsável pelos trabalhos, encontrou resistência de alguns funcionários da unidade em fornecer documentos. Ele precisou de auxílio para garantir a ordem e o bom andamento da fiscalização. Segundo o Art. 11 das Normas, qual é o dever dos funcionários da unidade e quais medidas o juiz pode tomar?",
+                options: [
+                    "Os funcionários devem permanecer à disposição, mas o juiz não pode requisitar auxílio externo, devendo reportar a resistência à Corregedoria Geral.",
+                    "Apenas o Escrivão Judicial deve permanecer à disposição, e o juiz pode requisitar auxílio de outros servidores da mesma comarca.",
+                    "Todos os funcionários da unidade devem permanecer à disposição, sem prejuízo de requisição de auxílio externo ou de requisição de força policial.",
+                    "Os funcionários podem se ausentar para atividades urgentes, e o juiz deve solicitar ao Juiz Corregedor Permanente a requisição de força policial, se necessário.",
+                    "Apenas os funcionários diretamente envolvidos com os processos em análise devem permanecer, e o auxílio externo é limitado à consulta de técnicos de TI.",
+                    "Todos os funcionários devem permanecer à disposição, mas a requisição de força policial é uma prerrogativa exclusiva do Corregedor Geral da Justiça."
+                ],
+                correctAnswerIndex: 2,
+                feedback: {
+                    letter: "C",
+                    article: "Art. 11 das NSCGJ.",
+                    transcription: "Art. 11. Durante os serviços correcionais, TODOS os funcionários da unidade permanecerão à disposição do Corregedor Geral da Justiça, dos Juízes Assessores da Corregedoria Geral ou do Juiz Corregedor Permanente, SEM PREJUÍZO de requisição de auxílio externo ou de requisição de força policial.",
+                    page: "13"
+                }
+            },
+            // Questão 26
+            {
+                question: "26. A advogada Dra. Laura, que está no oitavo mês de gestação, tem uma audiência de instrução na 1ª Vara Cível de São Bernardo do Campo. Para garantir sua preferência, ela peticionou nos autos com um dia de antecedência, solicitando a prioridade. No mesmo dia, um senhor de 85 anos, Sr. Joaquim, também parte em outro processo, chegou para sua audiência. Como a prioridade de atendimento deve ser organizada?",
+                options: [
+                    "A Dra. Laura não tem direito à prioridade em audiências, apenas no atendimento de balcão.",
+                    "A prioridade é exclusiva para idosos e pessoas com deficiência; a Dra. Laura, por ser advogada, deve aguardar a ordem comum.",
+                    "A Dra. Laura tem direito à preferência na audiência, desde que haja requerimento prévio, devendo ser observada a ordem dos requerimentos e respeitados os demais beneficiários da lei, como o Sr. Joaquim.",
+                    "A prioridade da Dra. Laura se sobrepõe à do Sr. Joaquim, pois a lei específica para advogadas prevalece sobre a geral de idosos.",
+                    "A prioridade em audiências só é concedida a advogadas lactantes, não se aplicando a gestantes, e depende de autorização expressa do juiz no dia do ato.",
+                    "Tanto a Dra. Laura quanto o Sr. Joaquim têm prioridade, mas a preferência entre eles será decidida pelo juiz no momento da audiência, sem necessidade de requerimento prévio."
+                ],
+                correctAnswerIndex: 2,
+                feedback: {
+                    letter: "C",
+                    article: "Art. 27-A das NSCGJ.",
+                    transcription: "Art. 27-A. A prioridade de que trata o artigo 27 se aplica às advogadas [...] gestantes ou lactantes, [...] INCLUSIVE para preferência nas audiências de 1º GRAU de jurisdição [...], DESDE QUE haja requerimento PRÉVIO, observada a ordem dos requerimentos e respeitados os demais beneficiários da Lei nº 10.048/2000 [...].",
+                    page: "32"
+                }
+            },
+            // Questão 27
+            {
+                question: "27. A Comarca de Brotas possui uma única vara e, consequentemente, um único ofício de justiça. Já a Comarca de Ribeirão Preto possui diversas varas. De acordo com as Normas da Corregedoria, quais serviços incumbem ao ofício de justiça de Brotas e qual estrutura existirá em Ribeirão Preto para os mesmos serviços?",
+                options: [
+                    "Em Brotas, o ofício único acumula os serviços de distribuição e partidoria. Em Ribeirão Preto, haverá um ofício ou seção de distribuição judicial para os mesmos serviços, além do arquivo geral.",
+                    "Em Brotas, os serviços de distribuição são feitos diretamente pelo juiz. Em Ribeirão Preto, haverá um ofício de distribuição, contadoria e partidoria.",
+                    "Em ambas as comarcas, cada ofício de justiça é responsável por sua própria distribuição, não havendo uma seção centralizada.",
+                    "Em Brotas, o ofício único acumula distribuição, contadoria e partidoria. Em Ribeirão Preto, haverá um ofício de distribuição e partidoria, mas não de contadoria.",
+                    "Em Brotas, não há serviço de partidoria. Em Ribeirão Preto, haverá um ofício de distribuição que também cuida do arquivo geral, mas não da partidoria.",
+                    "Em Brotas, o ofício único realiza a distribuição, mas a partidoria é de responsabilidade do Ministério Público. Em Ribeirão Preto, cada vara tem seu próprio distribuidor-partidor."
+                ],
+                correctAnswerIndex: 0,
+                feedback: {
+                    letter: "A",
+                    article: "Art. 29, § 1º e § 2º, das NSCGJ.",
+                    transcription: "§ 1º Nas comarcas com MAIS DE UMA VARA, haverá um ofício ou seção de distribuição judicial, ao qual incumbem os serviços de distribuição e partidoria, e, nos termos da lei, do arquivo geral.\n§ 2º Nas comarcas em que existir UMA ÚNICA VARA E UM ÚNICO OFÍCIO DE JUSTIÇA, a este competem as atribuições dos serviços de distribuição e partidoria.",
+                    page: "34"
+                }
+            },
+            // Questão 28
+            {
+                question: "28. O Escrivão Judicial, Sr. Roberto, de uma vara recém-informatizada com o sistema SAJ/PG, comunicou à Secretaria de Tecnologia da Informação (STI) a aposentadoria da servidora Maria e a nomeação do novo servidor, Pedro. Além disso, o Juiz Corregedor Permanente, Dr. Celso, precisa que os níveis de acesso ao sistema sejam definidos para a equipe. Quem é responsável por estabelecer os níveis de acesso e credenciamento, e quem processa a revogação e o novo credenciamento de Pedro e Maria?",
+                options: [
+                    "A STI estabelece os níveis de acesso, e o Escrivão Judicial processa a revogação e o novo credenciamento diretamente no sistema.",
+                    "O Juiz Corregedor Permanente estabelece os níveis de acesso, e a STI processa a revogação e o novo credenciamento após comunicação do Escrivão.",
+                    "A Corregedoria Geral da Justiça, com a participação da STI, estabelece os níveis de acesso, e a STI processa a revogação e o novo credenciamento após comunicação do Escrivão Judicial.",
+                    "O Escrivão Judicial estabelece os níveis de acesso e comunica a STI apenas para fins de registro, sendo ele mesmo o responsável por criar e revogar as senhas.",
+                    "A Corregedoria Geral da Justiça estabelece os níveis de acesso de forma isolada, e o Juiz Corregedor Permanente é quem processa as alterações no quadro funcional diretamente no sistema.",
+                    "A Presidência do Tribunal de Justiça estabelece os níveis de acesso, e a Secretaria de Gestão de Pessoas (SGP) processa a revogação e o novo credenciamento."
+                ],
+                correctAnswerIndex: 2,
+                feedback: {
+                    letter: "C",
+                    article: "Art. 49, caput e § 2º, das NSCGJ.",
+                    transcription: "Art. 49. Os níveis de acesso às informações e o respectivo credenciamento (senha) dos funcionários, para operação do SAJ/PG, serão estabelecidos em expediente INTERNO pela Corregedoria Geral da Justiça, com a participação da Secretaria de Tecnologia da Informação - STI.\n§ 2º Os ESCRIVÃES JUDICIAIS comunicarão prontamente à STI as alterações no quadro funcional da unidade, para o processamento da revogação ou novo credenciamento.",
+                    page: "37"
+                }
+            },
+            // Questão 29
+            {
+                question: "29. O escrevente Carlos, ao operar o sistema informatizado, precisou retificar um dado cadastral de uma das partes do processo. Ele excluiu o endereço antigo e inseriu o novo. Preocupado com a rastreabilidade, ele perguntou ao seu superior, o Escrivão Judicial, o que acontece com o dado excluído e quem é responsável pela auditoria dessas operações. O que o Escrivão deveria responder?",
+                options: [
+                    "O dado excluído é permanentemente apagado, e a auditoria é feita mensalmente pelo Juiz Corregedor Permanente.",
+                    "O dado excluído é conservado pelo sistema, a operação fica vinculada ao usuário que a realizou, e os escrivães judiciais devem realizar auditoria semanal no sistema.",
+                    "O dado excluído é conservado, mas de forma anônima, e a auditoria é realizada anualmente pela Corregedoria Geral da Justiça.",
+                    "O dado é apagado após 30 dias, e a auditoria é de responsabilidade da Secretaria de Tecnologia da Informação (STI), que a realiza quinzenalmente.",
+                    "O dado excluído é conservado, a operação fica vinculada ao usuário, e a auditoria é realizada semanalmente pelo Juiz Corregedor Permanente.",
+                    "O dado é permanentemente apagado para garantir a privacidade das partes, e não há previsão de auditoria interna, apenas externa pela CGJ."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 50 e 51 das NSCGJ.",
+                    transcription: "Art. 50. As alterações, exclusões e retificações [...] Os dados retificados, alterados ou excluídos SERÃO CONSERVADOS pelo sistema e todas as operações realizadas vinculadas ao usuário que as realiza.\nArt. 51. OS ESCRIVÃES JUDICIAIS [...] realizarão auditoria SEMANAL no sistema, [...] comunicando à Corregedoria Geral da Justiça qualquer irregularidade.",
+                    page: "38-39"
+                }
+            },
+            // Questão 30
+            {
+                question: "30. No cadastramento de um processo criminal no sistema informatizado, o ofício de justiça precisa inserir uma série de informações sobre o réu, o fato e o andamento processual. Qual das seguintes listas de informações contém um dado que NÃO é exigido para o cadastro de processos criminais, do júri e do juizado especial criminal, conforme o Art. 54, II, das Normas?",
+                options: [
+                    "O nome e qualificação do réu, a data do fato e a data do recebimento ou rejeição da denúncia.",
+                    "O artigo de lei em que o réu foi incurso, a data da prisão e a data da expedição da guia de recolhimento.",
+                    "O inteiro teor de pronunciamentos judiciais, anotações sobre recursos e a data do trânsito em julgado.",
+                    "O nome e a qualificação do autor da ação penal, a profissão da vítima e o valor da causa.",
+                    "A data da suspensão do processo (art. 366 do CPP), a data da decisão confirmatória da pronúncia e o arquivamento (data e caixa).",
+                    "O número do processo, o nome e qualificação do réu e o número, livro e folhas do registro da sentença, quando adotado."
+                ],
+                correctAnswerIndex: 3,
+                feedback: {
+                    letter: "D",
+                    article: "Art. 54, II, das NSCGJ.",
+                    transcription: "[O artigo é extenso, mas a análise comparativa com as opções mostra que os dados da alternativa D não pertencem à lista do inciso II].",
+                    page: "42-43"
+                }
+            },
+            // Questão 31
+            {
+                question: "31. Um advogado protocolou uma petição inicial de uma ação cível em nome de seu cliente, Sr. João, que é uma pessoa natural. No entanto, na petição, o advogado omitiu o número do CPF, o estado civil e a profissão do Sr. João. De acordo com o Art. 55 das Normas, quais dados de qualificação são obrigatórios para a parte pessoa natural em procedimentos cíveis?",
+                options: [
+                    "Apenas o nome completo e o endereço residencial, sendo os demais dados facultativos.",
+                    "O nome completo, o número de inscrição no CPF, a nacionalidade, o estado civil, a profissão e o endereço residencial ou domiciliar completo, inclusive CEP.",
+                    "O nome completo, o número do RG, a filiação e o endereço de trabalho.",
+                    "O nome completo, o CPF e a nacionalidade, sendo o endereço e o estado civil informações a serem complementadas posteriormente.",
+                    "Apenas o nome completo e o número de inscrição no CPF, desde que o endereço seja informado na primeira audiência.",
+                    "O nome completo, o título de eleitor, o nome da mãe e o endereço residencial, sendo o CPF dispensável se o RG for informado."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 55, I, 'a', das NSCGJ.",
+                    transcription: "a) se pessoa natural, o nome completo, o número de inscrição no CPF, nacionalidade, o estado civil, a profissão, bem como o endereço residencial ou domiciliar completo, inclusive CEP;",
+                    page: "45"
+                }
+            },
+            // Questão 32
+            {
+                question: "32. Em uma ação penal pública, o réu, Sr. Carlos, é uma pessoa natural. O ofício de justiça está realizando o cadastro completo no sistema. Qual dos seguintes dados NÃO é especificamente listado no Art. 55, II, 'a', como um dado de qualificação a ser lançado para o acusado pessoa natural em ações penais?",
+                options: [
+                    "O nome completo, a filiação, a data de nascimento e a nacionalidade.",
+                    "O número de inscrição no CPF e o número do RG, se houver.",
+                    "O endereço completo da residência e do trabalho, ou locais onde possa ser encontrado, com CEP.",
+                    "Outros nomes e alcunhas utilizadas pelo acusado e o número do RGC, se houver.",
+                    "O nome completo do cônjuge e o regime de bens do casamento.",
+                    "A naturalidade, o sexo, a cor e o estado civil."
+                ],
+                correctAnswerIndex: 4,
+                feedback: {
+                    letter: "E",
+                    article: "Art. 55, II, 'a', das NSCGJ.",
+                    transcription: "[O artigo é extenso, mas a análise comparativa com as opções mostra que os dados da alternativa E não pertencem à lista].",
+                    page: "46"
+                }
+            },
+            // Questão 33
+            {
+                question: "33. A vítima de um crime de coação, Sra. Helena, ao prestar depoimento, expressou ao juiz seu temor de sofrer represálias, solicitando que seus dados de qualificação e endereço não fossem lançados no sistema informatizado oficial. O juiz, sensibilizado com a situação, deferiu o pedido. Como o ofício de justiça deve proceder em relação ao cadastro da Sra. Helena?",
+                options: [
+                    "O cadastro da vítima é sempre obrigatório e público; o pedido deve ser indeferido de plano pelo escrivão.",
+                    "As qualificações da Sra. Helena não serão lançadas no sistema, pois ela alegou coação e o juiz deferiu o pedido de não identificação de seus dados e endereço.",
+                    "Apenas o endereço será omitido, mas o nome completo e os documentos da Sra. Helena devem ser lançados obrigatoriamente.",
+                    "O cadastro será realizado normalmente, mas com a anotação de 'protegida', que restringe o acesso apenas a servidores do cartório.",
+                    "O pedido da vítima só poderia ser feito pela Defensoria Pública ou pelo Ministério Público, e não pessoalmente.",
+                    "As qualificações serão lançadas, mas o juiz determinará segredo de justiça para todo o processo, o que automaticamente protege os dados da vítima."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 55, § 3º, das NSCGJ.",
+                    transcription: "§ 3º AS VÍTIMAS [...] e também as TESTEMUNHAS de PROCESSO CRIMINAL [...] TERÃO suas qualificações lançadas no sistema informatizado oficial, EXCETO quando, ao darem conta de coação ou grave ameaça, APÓS deferimento do juiz, PEDIREM para NÃO haver identificação de seus dados de qualificação e endereço.",
+                    page: "47"
+                }
+            },
+            // Questão 34
+            {
+                question: "34. O Sr. Manoel, um trabalhador rural sem inscrição no CPF, precisa ajuizar uma ação e não possui o documento exigido para o cadastro. Seu advogado informa ao juiz que a exigência do CPF, neste caso, comprometeria o acesso à justiça. Conforme o Art. 56 das Normas, como essa situação deve ser resolvida?",
+                options: [
+                    "O processo não pode ser distribuído sem o CPF, devendo o Sr. Manoel primeiro regularizar sua situação cadastral.",
+                    "O juiz pode, a seu prudente arbítrio, dispensar a apresentação do CPF se a exigência comprometer o acesso à Justiça, mas o Sr. Manoel deverá fornecer outros dados para sua perfeita individualização.",
+                    "O advogado do Sr. Manoel deverá firmar uma declaração se responsabilizando pela futura apresentação do CPF, sob pena de extinção do processo.",
+                    "O processo será distribuído com um número de CPF genérico fornecido pelo sistema, que será substituído posteriormente.",
+                    "A obrigação não se impõe, mas o Sr. Manoel deverá apresentar uma certidão da Receita Federal atestando a inexistência de inscrição em seu nome.",
+                    "O juiz dispensará o CPF, mas o processo tramitará com anotação de pendência, que impedirá o levantamento de quaisquer valores até a regularização."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 56, § 1º, I, e § 2º, das NSCGJ.",
+                    transcription: "§ 1º NÃO SE IMPÕE A OBRIGAÇÃO PREVISTA NESTE ARTIGO: I- Para as ações nas quais essas exigências comprometam o acesso à Justiça, conforme prudente arbítrio do juiz a quem for distribuído o feito;\n§ 2º Em qualquer hipótese prevista no § 1º, caberá às partes o fornecimento de outros dados conducentes à sua perfeita individualização [...].",
+                    page: "48"
+                }
+            },
+            // Questão 35
+            {
+                question: "35. O ofício de justiça da 1ª Vara Cível de Guarulhos, que já opera com o sistema informatizado oficial, mantém, por hábito antigo, um fichário em papel com o nome dos autores para controle dos processos. De acordo com o Art. 57 das Normas, qual é a regra sobre o registro e controle da movimentação dos feitos e a utilização de tais fichários?",
+                options: [
+                    "O registro e controle devem ser feitos exclusivamente pelo sistema informatizado oficial, sendo vedada a elaboração de fichário por nome de autor.",
+                    "O sistema informatizado é o método preferencial, mas a manutenção de fichários em papel é permitida como um controle de segurança adicional.",
+                    "A utilização de fichas individuais em papel é obrigatória, devendo ser mantida em paralelo ao sistema eletrônico.",
+                    "A elaboração de fichário é permitida, desde que autorizada pelo Juiz Corregedor Permanente, e as fichas devem ser vistadas mensalmente.",
+                    "O registro é feito no sistema, mas as fichas de papel devem ser conservadas até o arquivamento do processo, quando são digitalizadas e inseridas no sistema.",
+                    "Apenas o fichário por nome de réu é vedado, sendo o fichário por nome de autor uma prática recomendada para facilitar a busca."
+                ],
+                correctAnswerIndex: 0,
+                feedback: {
+                    letter: "A",
+                    article: "Art. 57, caput, das NSCGJ.",
+                    transcription: "Art. 57. Nos ofícios de justiça, o registro e controle da movimentação dos feitos realizar-se-ão EXCLUSIVAMENTE pelo sistema informatizado oficial, VEDADAS a: Elaboração de fichário por nome de autor; e Utilização de fichas individuais materializadas em papel ou constantes de outros sistemas informatizados.",
+                    page: "49"
+                }
+            },
+            // Questão 36
+            {
+                question: "36. Uma carta precatória foi recebida pelo ofício de justiça. O escrevente responsável pelo cadastro sabe que as regras são as mesmas dos processos comuns, mas que há informações adicionais a serem consignadas. Qual das alternativas abaixo apresenta uma informação que deve ser obrigatoriamente cadastrada para cartas precatórias, além dos dados comuns?",
+                options: [
+                    "O nome do oficial de justiça que cumprirá a diligência na comarca de origem.",
+                    "A indicação completa do juízo deprecante, e não apenas da comarca de origem, os nomes das partes, a natureza da ação e a diligência deprecada.",
+                    "O valor estimado das custas para o cumprimento da diligência na comarca deprecada.",
+                    "A data da distribuição do processo principal no juízo de origem.",
+                    "Uma cópia digitalizada da petição inicial do processo originário.",
+                    "O telefone e o e-mail pessoal do advogado da parte interessada no cumprimento da carta."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 58 das NSCGJ.",
+                    transcription: "Art. 58. AS CARTAS PRECATÓRIAS serão cadastradas no sistema informatizado seguindo as mesmas regras dos PROCESSOS COMUNS, consignando-se, ainda: A indicação COMPLETA do juízo deprecante, e não apenas da comarca de origem; Os nomes das partes; A natureza da ação; e A diligência deprecada.",
+                    page: "51"
+                }
+            },
+            // Questão 37
+            {
+                question: "37. Após a distribuição de um processo, o ofício de justiça constatou que o número do RG da parte autora foi cadastrado incorretamente. Em outro caso, foi expedida uma certidão de homonímia para um cidadão, e para diferenciá-lo, foi necessário inserir o nome de sua mãe no cadastro, dado que ainda não constava. A quem compete realizar essas alterações e inserções de dados no sistema informatizado?",
+                options: [
+                    "Ao distribuidor, que deve ser oficiado para retificar o cadastro original em ambos os casos.",
+                    "Ao próprio interessado, que deve acessar o sistema com sua senha de cidadão e realizar as correções.",
+                    "Compete aos ofícios de justiça cadastrar diretamente no sistema quaisquer dados que necessitem de retificação ou sofram alteração após a distribuição, bem como inserir dados para a expedição de certidão de homonímia.",
+                    "Ao Juiz Corregedor Permanente, que é o único com perfil de acesso para alterar dados cadastrais após a distribuição.",
+                    "À Secretaria de Tecnologia da Informação (STI), mediante solicitação formal do escrivão judicial.",
+                    "A retificação do RG é feita pelo ofício de justiça, mas a inserção de dados para certidão de homonímia é de competência do distribuidor."
+                ],
+                correctAnswerIndex: 2,
+                feedback: {
+                    letter: "C",
+                    article: "Art. 61, I e II, das NSCGJ.",
+                    transcription: "COMPETE AOS OFÍCIOS DE JUSTIÇA: I - CADASTRAR diretamente no sistema informatizado oficial qualquer dos dados constantes dos arts. 54 e 55, quando forem conhecidas, necessitarem de retificação ou sofrerem alteração APÓS a distribuição;\nII- Na hipótese de expedição de CERTIDÃO DE HOMONÍMIA, a INSERÇÃO, no sistema informatizado oficial, dos eventuais dados de qualificação ainda não lançados no sistema [...].",
+                    page: "53"
+                }
+            },
+            // Questão 38
+            {
+                question: "38. A advogada Dra. Camila atuava em um processo na 2ª Vara de Família de Santos, onde o nome de seu cliente foi corrigido no sistema. O mesmo cliente possui outro processo, de natureza cível, tramitando na 10ª Vara Cível da mesma comarca. A advogada notou que a correção do nome não foi replicada no processo da vara cível. De acordo com as Normas, a retificação de dados de uma parte em um ofício de justiça é aplicada aos feitos da mesma parte em outro juízo?",
+                options: [
+                    "Sim, o sistema informatizado é integrado e qualquer retificação é automaticamente aplicada a todos os processos da parte no estado.",
+                    "Sim, desde que o escrivão do ofício que fez a correção comunique formalmente os demais ofícios onde a parte tenha processos.",
+                    "A replicação é automática apenas para comarcas da mesma Região Administrativa Judiciária.",
+                    "Não, as eventuais retificações de dados de uma parte não serão aplicadas aos feitos de outro juízo.",
+                    "Sim, mas apenas se a retificação for determinada por uma decisão judicial transitada em julgado.",
+                    "Não, a menos que o advogado da parte peticione em cada um dos processos solicitando a mesma retificação."
+                ],
+                correctAnswerIndex: 3,
+                feedback: {
+                    letter: "D",
+                    article: "Art. 62 das NSCGJ.",
+                    transcription: "Art. 62. Quando a MESMA PARTE estiver vinculada a processos que tramitam em OUTROS OFÍCIOS de justiça, as eventuais retificações de seus dados NÃO SERÃO aplicadas aos feitos de outro juízo.",
+                    page: "54"
+                }
+            },
+            // Questão 39
+            {
+                question: "39. O ofício de justiça recebeu uma petição inicial de ação de alimentos, que tramita em segredo de justiça. Como o sistema informatizado deve tratar a anotação de segredo de justiça neste caso?",
+                options: [
+                    "O escrivão deve, manualmente, cadastrar a anotação de segredo de justiça após a distribuição.",
+                    "O segredo de justiça poderá ser gerado automaticamente pelo sistema informatizado, a depender da natureza da ação.",
+                    "A anotação de segredo de justiça só pode ser feita por determinação expressa do juiz, em despacho inicial.",
+                    "O distribuidor é o responsável por gerar a anotação de segredo de justiça no momento do cadastro inicial.",
+                    "O sistema não gera a anotação automaticamente; o advogado deve solicitar a anotação via peticionamento eletrônico.",
+                    "O segredo de justiça é cadastrado pelo Ministério Público, que atua como fiscal da ordem jurídica em ações de alimentos."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 61, § 2º, das NSCGJ.",
+                    transcription: "§ 2º O segredo de justiça PODERÁ, ainda, ser gerado automaticamente pelo sistema informatizado, A DEPENDER da natureza da ação.",
+                    page: "54"
+                }
+            },
+            // Questão 40
+            {
+                question: "40. Um processo de execução foi extinto pela procedência dos embargos de devedor. A sentença transitou em julgado. A quem compete e quando deve ser cadastrada a extinção do processo no sistema informatizado?",
+                options: [
+                    "Ao distribuidor, assim que a sentença for proferida, independentemente do trânsito em julgado.",
+                    "Ao ofício de justiça, diretamente no sistema, assim que a respectiva sentença transitar em julgado.",
+                    "Ao advogado do devedor, que deve informar a extinção via peticionamento eletrônico.",
+                    "Ao juiz, que no ato da sentença já realiza o cadastro da extinção no sistema.",
+                    "Ao ofício de justiça, mas somente após o processo ser enviado ao arquivo geral.",
+                    "Ao partidor, que, ao verificar o pagamento ou a extinção da dívida, realiza o cadastro correspondente."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 59 das NSCGJ.",
+                    transcription: "Art. 59. [...] a EXTINÇÃO DO PROCESSO DE EXECUÇÃO, por força de procedência de embargos de devedor, serão cadastradas no sistema DIRETAMENTE PELO OFÍCIO DE JUSTIÇA assim que as respectivas sentenças transitarem em julgado [...].",
+                    page: "51"
+                }
+            },
+             // Questão 41
+            {
+                question: "41. Em um processo físico de produção antecipada de provas, após a conclusão de todos os atos, os autos foram entregues definitivamente à parte que os requereu. Qual o procedimento que o ofício de justiça deve adotar em relação ao cadastro dessa entrega e à permanência dos autos em cartório?",
+                options: [
+                    "A entrega será cadastrada em campo próprio, e os autos devem permanecer em cartório por 30 dias para extração de cópias e certidões pelos interessados.",
+                    "A entrega definitiva não é cadastrada no sistema, apenas no livro de carga, e os autos são entregues imediatamente.",
+                    "A entrega definitiva será cadastrada em campos distintos, e os autos devem permanecer em cartório durante 1 mês para extração de cópias e certidões pelos interessados.",
+                    "O cadastro da entrega é feito pelo distribuidor, e os autos permanecem em cartório por 60 dias.",
+                    "A entrega será cadastrada em campos distintos, mas os autos não precisam permanecer em cartório, podendo ser retirados de imediato.",
+                    "O cadastro é dispensado, e os autos permanecem em cartório por 15 dias para ciência do Ministério Público."
+                ],
+                correctAnswerIndex: 2,
+                feedback: {
+                    letter: "C",
+                    article: "Art. 60 das NSCGJ.",
+                    transcription: "Art. 60. A ENTREGA DEFINITIVA dos autos de [...] produção antecipada de provas, quando os processos ainda tramitarem sob a FORMA FÍSICA, será cadastrada pelo ofício de justiça, no sistema informatizado, em campos DISTINTOS, observada a permanência em cartório durante 1 MÊS para extração de cópias e certidões pelos interessados no caso de PRODUÇÃO ANTECIPADA DE PROVA.",
+                    page: "52"
+                }
+            },
+            // Questão 42
+            {
+                question: "42. A servidora Mariana, ao cadastrar as partes de uma ação, percebeu que um dos litisconsortes não foi incluído na petição inicial, mas foi mencionado no corpo do texto. Posteriormente, o juiz determinou a inclusão de um terceiro interessado no feito. Em outro momento, uma das partes foi excluída da lide por ilegitimidade. Como o sistema deve refletir essas situações?",
+                options: [
+                    "Litisconsortes e terceiros não são cadastrados. A parte excluída é removida do sistema.",
+                    "Todos os litisconsortes, intervenientes e terceiros interessados serão cadastrados. Não será admitida a exclusão de parte, procedendo-se à sua baixa, quando necessário.",
+                    "Apenas os litisconsortes ativos são cadastrados. A parte excluída tem seu nome substituído pela expressão 'PARTE EXCLUÍDA'.",
+                    "O cadastro de terceiros interessados é facultativo. A parte excluída é removida do sistema para não gerar confusão.",
+                    "Litisconsortes são cadastrados, mas terceiros não. A exclusão de parte só é feita no sistema após o trânsito em julgado final da ação.",
+                    "O cadastro de todos é obrigatório, e a parte excluída tem seu registro permanentemente apagado do sistema, conforme a Lei Geral de Proteção de Dados."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 54, § 1º e § 2º, das NSCGJ.",
+                    transcription: "§ 1º TODOS os litisconsortes, intervenientes e terceiros interessados, bem como seus respectivos representantes, serão cadastrados.\n§ 2º NÃO SERÁ admitida EXCLUSÃO de parte no processo, procedendo-se à sua BAIXA, QUANDO NECESSÁRIO.",
+                    page: "44"
+                }
+            },
+            // Questão 43
+            {
+                question: "43. O juiz de uma vara cível determinou a retificação do procedimento de uma ação, que tramitava como sumário, para o rito ordinário. A quem compete e como deve ser feita a alteração no sistema informatizado?",
+                options: [
+                    "Compete ao advogado da parte autora peticionar solicitando a alteração, que será processada pela STI.",
+                    "Compete ao juiz, que possui uma funcionalidade específica em seu perfil para alterar o rito processual no sistema.",
+                    "Compete ao ofício de justiça proceder às alterações devidas no sistema, em cumprimento à determinação judicial.",
+                    "Compete ao distribuidor, para quem os autos devem ser remetidos para a devida retificação e redistribuição.",
+                    "A alteração não é feita no sistema, apenas certificada nos autos físicos, mantendo-se o cadastro original.",
+                    "Compete ao escrivão judicial solicitar a alteração à Corregedoria Geral da Justiça, que a fará de forma centralizada."
+                ],
+                correctAnswerIndex: 2,
+                feedback: {
+                    letter: "C",
+                    article: "Art. 61, IV, das NSCGJ.",
+                    transcription: "COMPETE AOS OFÍCIOS DE JUSTIÇA: [...] IV - PROCEDER às alterações devidas no sistema, na hipótese de determinação JUDICIAL de retificação do procedimento da ação para ordinário ou sumário.",
+                    page: "54"
+                }
+            },
+            // Questão 44
+            {
+                question: "44. O servidor Joaquim, ao iniciar a operação do sistema SAJ/PG em sua unidade, notou que alguns colegas continuavam a usar programas de planilhas e editores de texto paralelos para controlar prazos e movimentações. Qual é a determinação das Normas da Corregedoria a respeito desses programas após o início da operação do sistema oficial?",
+                options: [
+                    "Os programas paralelos podem ser mantidos como backup, desde que autorizados pelo Juiz Corregedor Permanente.",
+                    "A utilização de programas paralelos é permitida para controle interno, mas não pode substituir os registros no sistema oficial.",
+                    "Iniciada a operação do SAJ/PG, de utilização obrigatória, serão excluídos todos os programas eventualmente em uso.",
+                    "Os programas em uso podem ser mantidos por um período de adaptação de 6 meses antes de serem excluídos.",
+                    "Apenas programas que não se conectem à internet podem ser mantidos, para evitar riscos de segurança.",
+                    "A decisão de excluir ou manter programas paralelos é do Escrivão Judicial, como gestor da unidade."
+                ],
+                correctAnswerIndex: 2,
+                feedback: {
+                    letter: "C",
+                    article: "Art. 48 das NSCGJ.",
+                    transcription: "Art. 48. Iniciada a operação do SAJ/PG, de utilização obrigatória pelas varas e ofícios de justiça, serão EXCLUÍDOS TODOS os programas eventualmente em uso.",
+                    page: "37"
+                }
+            },
+            // Questão 45
+            {
+                question: "45. O sistema informatizado atribui a cada processo distribuído um número de controle interno da unidade judicial, além do número do protocolo. Qual é a finalidade desse número de controle interno, conforme o parágrafo único do Art. 47?",
+                options: [
+                    "Serve para controle estatístico exclusivo da Corregedoria Geral da Justiça.",
+                    "É utilizado para efeito de divisão do trabalho entre os escreventes, oficiais de justiça e juízes, e outras providências necessárias à ordem do serviço.",
+                    "Destina-se a identificar processos que tramitam em segredo de justiça, substituindo o número do protocolo nas publicações.",
+                    "É um número temporário que é substituído pelo número do protocolo após a citação do réu.",
+                    "Sua finalidade é exclusivamente para o controle de custas processuais e taxas judiciárias.",
+                    "Serve para vincular processos conexos ou dependentes, facilitando a busca no sistema."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 47, parágrafo único, das NSCGJ.",
+                    transcription: "Parágrafo único. Para efeito de DIVISÃO DO TRABALHO entre os escreventes técnicos judiciários, oficiais de justiça e juízes, e outras providências necessárias à ordem do serviço, o sistema informatizado atribuirá a cada processo distribuído um número de controle interno da unidade judicial [...].",
+                    page: "36"
+                }
+            },
+            // Questão 46
+            {
+                question: "46. Um estagiário, utilizando a senha do escrevente-chefe com sua permissão, realizou uma juntada de petição no sistema. O ato, no entanto, foi feito de forma equivocada. De acordo com as normas de segurança do sistema, a conduta do escrevente-chefe é permitida?",
+                options: [
+                    "Sim, o escrevente-chefe pode autorizar o uso de sua senha por estagiários sob sua supervisão direta.",
+                    "Sim, desde que o ato seja posteriormente validado pelo escrevente-chefe com sua assinatura digital.",
+                    "A permissão é válida apenas para atos de mero expediente que não envolvam prazo processual.",
+                    "Não, é vedado ao funcionário credenciado ceder a respectiva senha ou permitir que outrem, funcionário ou não, use-a para acessar indevidamente o sistema.",
+                    "A conduta é permitida, mas o escrevente-chefe deve comunicar o fato à STI para registro.",
+                    "Não, a menos que o estagiário tenha assinado um termo de confidencialidade, que é arquivado em classificador próprio."
+                ],
+                correctAnswerIndex: 3,
+                feedback: {
+                    letter: "D",
+                    article: "Art. 49, § 1º, das NSCGJ.",
+                    transcription: "§ 1º É VEDADO ao funcionário credenciado ceder a respectiva senha ou permitir que outrem, funcionário ou não, use-a para acessar indevidamente o sistema informatizado.",
+                    page: "38"
+                }
+            },
+            // Questão 47
+            {
+                question: "47. O cadastro de um processo no sistema informatizado deve ser o mais completo possível, formando um banco de dados que servirá de memória permanente. No que tange ao arquivamento dos autos, qual providência deve ser tomada em relação ao cadastro?",
+                options: [
+                    "O arquivamento independe do cadastro, que é consultado apenas para processos em andamento.",
+                    "O arquivamento será precedido da conferência e eventual atualização do cadastro, para que nele figurem os dados necessários à extração de certidão.",
+                    "Antes do arquivamento, o cadastro é simplificado, mantendo-se apenas os nomes das partes e o número do processo.",
+                    "O cadastro é bloqueado para edições no momento do arquivamento, preservando o estado do processo na data da baixa.",
+                    "A conferência do cadastro antes do arquivamento é de responsabilidade exclusiva do distribuidor.",
+                    "Após o arquivamento, todos os dados do cadastro são transferidos para o sistema do arquivo geral, sendo excluídos do sistema da vara."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 53, § 3º, das NSCGJ.",
+                    transcription: "§ 3º O ARQUIVAMENTO dos autos será precedido da conferência e eventual atualização do cadastro, para que nele figurem os dados necessários à extração DE CERTIDÃO.",
+                    page: "40"
+                }
+            },
+            // Questão 48
+            {
+                question: "48. Em um processo de execução criminal, o ofício de justiça está realizando o cadastro completo do sentenciado no sistema. Qual das seguintes informações é especificamente exigida para o cadastro em processos desta natureza, conforme o Art. 54, III?",
+                options: [
+                    "O valor da fiança arbitrada na fase de conhecimento.",
+                    "O nome e a qualificação da vítima do crime.",
+                    "A discriminação das penas impostas em ordem sequencial e os incidentes de execução da pena.",
+                    "A data do oferecimento da denúncia pelo Ministério Público.",
+                    "O inteiro teor do inquérito policial que deu origem à ação penal.",
+                    "A lista de todas as testemunhas ouvidas durante a instrução processual."
+                ],
+                correctAnswerIndex: 2,
+                feedback: {
+                    letter: "C",
+                    article: "Art. 54, III, das NSCGJ.",
+                    transcription: "III - Nos processos de execução criminal: [...] a discriminação das penas impostas em ordem sequencial; os incidentes de execução da pena; [...]",
+                    page: "43"
+                }
+            },
+            // Questão 49
+            {
+                question: "49. A advogada de uma empresa protocolou uma petição inicial, mas não informou o número de inscrição no CNPJ da pessoa jurídica, apenas sua denominação e o endereço da sede. O distribuidor, ao realizar o cadastro, notou a ausência da informação. A inclusão do CNPJ é obrigatória?",
+                options: [
+                    "Não, para pessoas jurídicas, basta a denominação e o endereço da sede.",
+                    "Sim, a qualificação da pessoa jurídica exige sua firma ou denominação, o número de inscrição no CNPJ e o endereço da sede, inclusive CEP.",
+                    "O CNPJ só é obrigatório para empresas de grande porte, sendo facultativo para micro e pequenas empresas.",
+                    "Não, o CNPJ pode ser substituído pelo número de inscrição estadual ou municipal.",
+                    "Sim, mas a informação pode ser complementada em até 10 dias após a distribuição, sob pena de indeferimento da inicial.",
+                    "A obrigatoriedade do CNPJ aplica-se apenas a processos de execução fiscal, sendo dispensada nos demais."
+                ],
+                correctAnswerIndex: 1,
+                feedback: {
+                    letter: "B",
+                    article: "Art. 55, I, 'b', das NSCGJ.",
+                    transcription: "b) se pessoa jurídica ou assemelhada, sua firma ou denominação, o número de inscrição no CNPJ e o endereço da sede, inclusive CEP.",
+                    page: "45"
+                }
+            },
+            // Questão 50
+            {
+                question: "50. A Sra. Maria, idosa, compareceu ao balcão do ofício de justiça para uma consulta. No mesmo momento, a Sra. Ana, acompanhada de seu filho de 1 ano de idade no colo, também aguardava atendimento. Havia uma fila com outras cinco pessoas. Como o atendimento prioritário deve ser aplicado nesta situação?",
+                options: [
+                    "Apenas a Sra. Maria tem direito ao atendimento prioritário, por ser idosa.",
+                    "Apenas a Sra. Ana tem direito, pois a prioridade para crianças de colo prevalece sobre a de idosos.",
+                    "Ambas têm direito ao atendimento prioritário, que deve ser assegurado por meio de lugar privilegiado em filas, senhas preferenciais ou outro sistema que garanta a prioridade.",
+                    "O atendimento prioritário no Poder Judiciário é restrito a pessoas com deficiência.",
+                    "Nenhuma das duas tem direito à prioridade, que se aplica apenas a advogados, promotores e defensores públicos.",
+                    "Elas têm direito, mas precisam apresentar um requerimento escrito ao escrivão para que a prioridade seja concedida."
+                ],
+                correctAnswerIndex: 2,
+                feedback: {
+                    letter: "C",
+                    article: "Art. 27 das NSCGJ.",
+                    transcription: "Art. 27. Os servidores da justiça darão ATENDIMENTO PRIORITÁRIO às pessoas portadoras de deficiência, aos idosos, às gestantes, às lactantes e às pessoas acompanhadas por crianças de colo, mediante garantia de lugar privilegiado em filas, distribuição de senhas com numeração adequada ao atendimento preferencial, alocação de espaço para atendimento exclusivo no balcão, ou implantação de qualquer outro sistema que, observadas as peculiaridades existentes, assegure a prioridade.",
+                    page: "32"
+                }
+            }
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+
+        function renderQuiz() {
+            quizData.forEach((item, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question-container bg-white p-6 rounded-lg shadow-md border border-gray-200';
+                
+                const questionText = document.createElement('p');
+                questionText.className = 'text-lg font-medium text-gray-900 mb-4';
+                questionText.textContent = item.question;
+                questionElement.appendChild(questionText);
+
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = 'options-container space-y-3';
+                optionsContainer.id = `q${index}-options`;
+
+                item.options.forEach((option, optionIndex) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'option p-3 border-2 border-gray-300 rounded-md text-gray-700';
+                    optionElement.textContent = `(${"ABCDEF"[optionIndex]}) ${option}`;
+                    optionElement.addEventListener('click', () => selectAnswer(index, optionIndex));
+                    optionsContainer.appendChild(optionElement);
+                });
+
+                questionElement.appendChild(optionsContainer);
+                
+                const feedbackElement = document.createElement('div');
+                feedbackElement.id = `q${index}-feedback`;
+                feedbackElement.className = 'feedback mt-4 p-4 bg-blue-50 rounded-md';
+                feedbackElement.innerHTML = `
+                    <p class="font-bold text-blue-800">Resposta Correta: ${item.feedback.letter}</p>
+                    <p class="mt-2 text-sm text-gray-700"><strong class="text-gray-900">Artigo de Lei:</strong> ${item.feedback.article}</p>
+                    <div class="mt-2 text-sm text-gray-600 bg-gray-100 p-3 rounded">
+                        <p class="whitespace-pre-wrap">${item.feedback.transcription}</p>
+                    </div>
+                    <p class="mt-2 text-sm text-gray-700"><strong class="text-gray-900">Página no PDF:</strong> ${item.feedback.page}</p>
+                `;
+
+                questionElement.appendChild(feedbackElement);
+
+                quizContainer.appendChild(questionElement);
+            });
+        }
+
+        function selectAnswer(questionIndex, selectedOptionIndex) {
+            const questionData = quizData[questionIndex];
+            const optionsContainer = document.getElementById(`q${questionIndex}-options`);
+            const options = optionsContainer.children;
+            const selectedOption = options[selectedOptionIndex];
+            
+            optionsContainer.classList.add('options-disabled');
+            selectedOption.classList.add('selected');
+
+            if (selectedOptionIndex === questionData.correctAnswerIndex) {
+                selectedOption.classList.add('correct');
+            } else {
+                selectedOption.classList.add('incorrect');
+                options[questionData.correctAnswerIndex].classList.add('correct');
+            }
+
+            const feedbackElement = document.getElementById(`q${questionIndex}-feedback`);
+            feedbackElement.classList.add('visible');
+        }
+
+        // Inicia o quiz quando a página carregar
+        document.addEventListener('DOMContentLoaded', renderQuiz);
+    </script>
+
+</body>
+</html>
